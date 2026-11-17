@@ -3,6 +3,7 @@
 Запуск:  uvicorn main:app --reload --port 8000
 Документация API (Swagger):  http://localhost:8000/docs
 """
+import os
 import re
 import secrets
 from typing import Literal
@@ -18,11 +19,13 @@ from security import verify_password
 SESSION_COOKIE = "session"
 SESSION_TTL = 7 * 24 * 3600  # неделя
 
-# Адреса, с которых разрешено ходить на API (dev-серверы фронтенда)
+# Адреса, с которых разрешено ходить на API (dev-серверы фронтенда).
+# Свои адреса можно добавить через переменную окружения: CORS_ORIGINS="http://localhost:8081,http://example.com"
 ALLOWED_ORIGINS = [
-    "http://localhost:5173", "http://127.0.0.1:5173",  # Vite
+    "http://localhost:5173", "http://127.0.0.1:5173",  # Vite (npm run dev)
+    "http://localhost:4173", "http://127.0.0.1:4173",  # Vite (npm run preview)
     "http://localhost:3000", "http://127.0.0.1:3000",  # на случай Webpack DevServer
-]
+] + [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 
 app = FastAPI(title="Gadget Hub API", version="1.0")
 app.add_middleware(
