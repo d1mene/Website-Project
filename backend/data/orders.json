@@ -1,0 +1,44 @@
+[
+  {
+    "id": 567800,
+    "login": "admin",
+    "date": "2024-04-28",
+    "items": [],
+    "itemsCount": 1,
+    "total": 6990,
+    "email": null,
+    "phone": null,
+    "delivery": "pickup",
+    "address": null,
+    "payment": "card",
+    "packaging": false
+  },
+  {
+    "id": 436789,
+    "login": "admin",
+    "date": "2024-03-01",
+    "items": [],
+    "itemsCount": 4,
+    "total": 54378,
+    "email": null,
+    "phone": null,
+    "delivery": "pickup",
+    "address": null,
+    "payment": "card",
+    "packaging": false
+  },
+  {
+    "id": 405674,
+    "login": "admin",
+    "date": "2024-02-12",
+    "items": [],
+    "itemsCount": 2,
+    "total": 1300,
+    "email": null,
+    "phone": null,
+    "delivery": "pickup",
+    "address": null,
+    "payment": "card",
+    "packaging": false
+  }
+]
