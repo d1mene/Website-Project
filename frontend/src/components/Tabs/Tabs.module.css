@@ -6,7 +6,7 @@
 .tab {
   position: relative;
   height: 52px;
-  padding: 2px 42px 18px; /* кнопка центрирует содержимое, поэтому нижним отступом поднимаем текст к верху вкладки */
+  padding: 2px 42px 18px;
   border: 0;
   background: none;
   font-size: var(--fs-24);
@@ -16,7 +16,6 @@
   white-space: nowrap;
 }
 
-/* тонкая линия под каждой вкладкой; у выбранной она толстая и синяя */
 .tab::after {
   content: '';
   position: absolute;

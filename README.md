@@ -15,7 +15,7 @@
 | Что | Версия | Как проверить | Если нет (Ubuntu / WSL) |
 |---|---|---|---|
 | Python | 3.10+ | `python3 --version` | `sudo apt update && sudo apt install -y python3 python3-venv python3-pip` |
-| Node.js | 18+ | `node -v` | через nvm: `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh \| bash`, перезапустить терминал, `nvm install --lts` |
+| Node.js | 18+ | `node -v` | через nvm: `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`, перезапустить терминал, `nvm install --lts` |
 
 ## 2. Запуск (нужны два терминала)
 

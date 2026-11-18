@@ -25,7 +25,9 @@
 }
 
 .logo img {
-  display: block;
+    display: block;
+    width: 160px;
+    height: auto;
 }
 
 .logo:hover { opacity: 0.8; }

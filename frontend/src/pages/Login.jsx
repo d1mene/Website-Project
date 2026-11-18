@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import Button from '../components/Button/Button';
 import Modal, { ModalActions, ModalMessage } from '../components/Modal/Modal';
 import TextField from '../components/TextField/TextField';
@@ -81,6 +81,7 @@ export default function Login() {
           error={errors.password}
           ref={passwordRef}
         />
+        <Link to="/register" className={styles.registerLink}>Зарегистрироваться</Link>
         <Button type="submit" aria-disabled={submitting || undefined} className={styles.submit}>
           Войти
         </Button>

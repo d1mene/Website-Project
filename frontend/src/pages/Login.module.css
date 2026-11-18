@@ -31,3 +31,24 @@
 .submit {
   align-self: flex-start;
 }
+
+
+/* Ненавязчивая ссылка на создание аккаунта между паролем и кнопкой входа. */
+.registerLink {
+  align-self: flex-start;
+  margin: -16px 0;
+  color: var(--color-text-3);
+  font-size: var(--fs-14);
+  line-height: 20px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.registerLink:hover {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+.registerLink:focus-visible {
+  border-radius: 2px;
+}

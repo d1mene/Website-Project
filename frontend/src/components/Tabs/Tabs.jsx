@@ -1,6 +1,5 @@
 import styles from './Tabs.module.css';
 
-// Вкладки «Корзина | История заказов». Стрелки ← → переключают, Tab выходит из списка вкладок.
 export default function Tabs({ tabs, value, onChange, label, idPrefix = 'tab' }) {
   function handleKeyDown(e, index) {
     const last = tabs.length - 1;

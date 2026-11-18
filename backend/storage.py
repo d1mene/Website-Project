@@ -8,11 +8,10 @@ from pathlib import Path
 
 import aiofiles
 
-# Папку с данными можно переопределить (используется в тестах)
 DATA_DIR = Path(os.environ.get("GADGET_DATA_DIR", Path(__file__).parent / "data"))
 
-# Одна блокировка на запись в orders.json, чтобы два заказа не затёрли друг друга
 _orders_lock = asyncio.Lock()
+_users_lock = asyncio.Lock()
 
 
 async def read_json(name: str):
@@ -47,3 +46,14 @@ async def add_order(order: dict) -> dict:
         orders.append(order)
         await write_json("orders.json", orders)
         return order
+
+
+async def add_user(user: dict) -> bool:
+    """Добавляет пользователя, если логин ещё не занят. Возвращает False при дубликате."""
+    async with _users_lock:
+        users = await read_json("users.json")
+        if any(existing["login"] == user["login"] for existing in users):
+            return False
+        users.append(user)
+        await write_json("users.json", users)
+        return True

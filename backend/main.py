@@ -14,41 +14,40 @@ from pydantic import BaseModel, Field, model_validator
 from starlette.concurrency import run_in_threadpool
 
 import storage
-from security import verify_password
+from security import hash_password, verify_password
 
 SESSION_COOKIE = "session"
-SESSION_TTL = 7 * 24 * 3600  # неделя
+SESSION_TTL = 7 * 24 * 3600
 
-# Адреса, с которых разрешено ходить на API (dev-серверы фронтенда).
-# Свои адреса можно добавить через переменную окружения: CORS_ORIGINS="http://localhost:8081,http://example.com"
 ALLOWED_ORIGINS = [
-    "http://localhost:5173", "http://127.0.0.1:5173",  # Vite (npm run dev)
-    "http://localhost:4173", "http://127.0.0.1:4173",  # Vite (npm run preview)
-    "http://localhost:3000", "http://127.0.0.1:3000",  # на случай Webpack DevServer
+    "http://localhost:5173", "http://127.0.0.1:5173",
+    "http://localhost:4173", "http://127.0.0.1:4173",
+    "http://localhost:3000", "http://127.0.0.1:3000",
 ] + [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
 
 app = FastAPI(title="Gadget Hub API", version="1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,  # нужно, чтобы браузер отправлял cookie сессии
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# token -> login. Хранится в памяти: после перезапуска сервера нужно войти заново.
 sessions: dict[str, str] = {}
 
-# Заглушка, чтобы проверка пароля занимала одинаковое время для неизвестного логина
 _DUMMY_SALT = "00" * 16
 _DUMMY_HASH = "00" * 32
 
 
-# ---------- модели ----------
-
 class LoginIn(BaseModel):
     login: str = Field(min_length=1)
     password: str = Field(min_length=1)
+
+
+class RegisterIn(BaseModel):
+    login: str = Field(min_length=3, max_length=32, pattern=r"^[a-zA-Z0-9_-]+$")
+    password: str = Field(min_length=8, max_length=128)
 
 
 class OrderItemIn(BaseModel):
@@ -58,8 +57,8 @@ class OrderItemIn(BaseModel):
 
 class OrderIn(BaseModel):
     items: list[OrderItemIn] = Field(min_length=1)
-    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")  # обязательное поле
-    phone: str | None = None  # необязательное поле
+    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    phone: str | None = None
     delivery: Literal["pickup", "delivery"]
     address: str | None = None
     payment: Literal["card", "cash"]
@@ -78,9 +77,6 @@ class OrderIn(BaseModel):
         else:
             self.address = None
         return self
-
-
-# ---------- авторизация ----------
 
 def current_user(session: str | None = Cookie(default=None)) -> str:
     login = sessions.get(session) if session else None
@@ -103,6 +99,20 @@ async def login(data: LoginIn, response: Response):
     return {"login": user["login"]}
 
 
+@app.post("/register", status_code=201)
+async def register(data: RegisterIn):
+    """Создаёт пользователя, сохраняя только соль и PBKDF2-хеш пароля."""
+    salt, pwd_hash = await run_in_threadpool(hash_password, data.password)
+    created = await storage.add_user({
+        "login": data.login,
+        "salt": salt,
+        "hash": pwd_hash,
+    })
+    if not created:
+        raise HTTPException(status_code=409, detail="Пользователь с таким логином уже существует")
+    return {"login": data.login}
+
+
 @app.post("/logout")
 async def logout(response: Response, session: str | None = Cookie(default=None)):
     if session:
@@ -115,9 +125,6 @@ async def logout(response: Response, session: str | None = Cookie(default=None))
 async def me(login: str = Depends(current_user)):
     """Нужен фронтенду, чтобы после перезагрузки страницы понять, вошёл ли пользователь."""
     return {"login": login}
-
-
-# ---------- товары и заказы ----------
 
 @app.get("/goods")
 async def goods():
@@ -134,7 +141,6 @@ async def orders(login: str = Depends(current_user)):
 async def create_order(data: OrderIn, login: str = Depends(current_user)):
     catalog = {g["id"]: g for g in await storage.read_json("goods.json")}
 
-    # объединяем повторы и берём цены из каталога, а не от клиента
     qty_by_id: dict[int, int] = {}
     for item in data.items:
         if item.goodId not in catalog:

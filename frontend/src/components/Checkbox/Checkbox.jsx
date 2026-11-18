@@ -1,7 +1,6 @@
 import { CheckIcon } from '../../icons';
 import styles from './Checkbox.module.css';
 
-// Настоящий <input type="checkbox"> скрыт визуально, но остаётся доступным с клавиатуры
 export default function Checkbox({ label, checked, onChange, disabled = false, ariaLabel }) {
   return (
     <label className={`${styles.checkbox} ${disabled ? styles.disabled : ''}`}>

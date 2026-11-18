@@ -1,6 +1,4 @@
-// Вся логика каталога без React: фильтры, сортировка, страницы. Её проверяют тесты.
-
-export const PAGE_SIZE = 9; // 3 карточки в ряд × 3 ряда
+export const PAGE_SIZE = 9;
 
 export const SORTS = [
   { id: 'new', label: 'Новые' },
@@ -8,11 +6,10 @@ export const SORTS = [
   { id: 'cheap', label: 'Подешевле' },
   { id: 'expensive', label: 'Подороже' },
 ];
-export const DEFAULT_SORT = 'new'; // по умолчанию новинки идут первыми
+export const DEFAULT_SORT = 'new';
 
-// Одинаково подходящие товары всегда идут в одном порядке: тай-брейк по id
 const COMPARATORS = {
-  new: (a, b) => b.createdAt.localeCompare(a.createdAt), // даты ISO сравниваются как строки
+  new: (a, b) => b.createdAt.localeCompare(a.createdAt),
   popular: (a, b) => b.popularity - a.popularity,
   cheap: (a, b) => a.price - b.price,
   expensive: (a, b) => b.price - a.price,
@@ -23,8 +20,6 @@ export function sortGoods(goods, sortId) {
   return [...goods].sort((a, b) => compare(a, b) || a.id - b.id);
 }
 
-// ---- фильтры ----
-// Цена хранится строкой (как в поле ввода), '' означает «не задано».
 export const EMPTY_FILTERS = { priceFrom: '', priceTo: '', types: [], colors: [] };
 
 export function parsePrice(value) {
@@ -33,11 +28,10 @@ export function parsePrice(value) {
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
 
-// Пустой набор типов или цветов = «выбраны все» (так сказано в ТЗ)
 export function filterGoods(goods, filters) {
   let from = parsePrice(filters.priceFrom);
   let to = parsePrice(filters.priceTo);
-  if (from !== null && to !== null && from > to) [from, to] = [to, from]; // перепутали «от» и «до»
+  if (from !== null && to !== null && from > to) [from, to] = [to, from];
   return goods.filter(
     (g) =>
       (from === null || g.price >= from) &&
@@ -53,7 +47,6 @@ export function priceBounds(goods) {
   return { min: Math.min(...prices), max: Math.max(...prices) };
 }
 
-// Цвета идут «по радуге», типы по алфавиту; значения берутся из самих данных
 export const COLOR_ORDER = ['Красный', 'Розовый', 'Оранжевый', 'Жёлтый', 'Зелёный', 'Голубой', 'Синий', 'Фиолетовый', 'Бежевый', 'Белый', 'Серый', 'Чёрный'];
 
 export function getFilterOptions(goods) {
@@ -67,7 +60,6 @@ export function getFilterOptions(goods) {
   return { types, colors };
 }
 
-// ---- страницы ----
 export function paginate(items, page, pageSize = PAGE_SIZE) {
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
   const current = Math.min(Math.max(1, Math.trunc(page) || 1), totalPages);
@@ -76,8 +68,6 @@ export function paginate(items, page, pageSize = PAGE_SIZE) {
 
 export const GAP = '…';
 
-// Какие кнопки показать: «1 2 3 … N». Если страниц больше трёх, показываем окно из трёх
-// страниц, первую и последнюю; многоточие ставится только там, где что-то пропущено.
 export function getPageItems(current, total) {
   if (total <= 3) return Array.from({ length: total }, (_, i) => i + 1);
   let start = current <= 3 ? 1 : current - 1;

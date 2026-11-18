@@ -1,5 +1,6 @@
-// Все запросы к бэкенду. cookie сессии отправляется благодаря credentials: 'include'.
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+const BASE_URL =
+    import.meta.env.VITE_API_URL ??
+    `http://${window.location.hostname}:8000`;
 
 export class ApiError extends Error {
   constructor(status, message) {
@@ -17,7 +18,6 @@ async function request(path, options = {}) {
       ...options,
     });
   } catch {
-    // сервер недоступен / нет сети
     throw new ApiError(0, 'Не удалось связаться с сервером');
   }
   if (!res.ok) {
@@ -25,7 +25,6 @@ async function request(path, options = {}) {
     try {
       detail = (await res.json()).detail;
     } catch {
-      /* тело ответа не JSON */
     }
     throw new ApiError(res.status, typeof detail === 'string' ? detail : 'Ошибка запроса');
   }
@@ -35,6 +34,7 @@ async function request(path, options = {}) {
 export const api = {
   me: () => request('/me'),
   login: (login, password) => request('/login', { method: 'POST', body: JSON.stringify({ login, password }) }),
+  register: (login, password) => request('/register', { method: 'POST', body: JSON.stringify({ login, password }) }),
   logout: () => request('/logout', { method: 'POST' }),
   getGoods: () => request('/goods'),
   getOrders: () => request('/orders'),
