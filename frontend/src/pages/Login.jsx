@@ -21,14 +21,12 @@ export default function Login() {
   const loginRef = useRef(null);
   const passwordRef = useRef(null);
 
-  // Уже вошедшему форма не нужна. Это же срабатывает после успешного входа:
-  // пользователь появляется в контексте, и мы переходим на главную.
   if (!loading && user) return <Navigate to="/" replace />;
 
   function handleChange(field) {
     return (e) => {
       setValues((v) => ({ ...v, [field]: e.target.value }));
-      if (errors[field]) setErrors((er) => ({ ...er, [field]: undefined })); // ошибка уходит, как только человек начал исправлять
+      if (errors[field]) setErrors((er) => ({ ...er, [field]: undefined }))
     };
   }
 
@@ -39,7 +37,6 @@ export default function Login() {
     const found = validateLogin(values);
     setErrors(found);
     if (Object.keys(found).length > 0) {
-      // невалидно: запрос не отправляем, фокус на первое проблемное поле
       (found.login ? loginRef : passwordRef).current.focus();
       return;
     }
@@ -51,7 +48,6 @@ export default function Login() {
       setModalText(err.status === 401 ? WRONG_CREDENTIALS : SERVER_ERROR);
       setSubmitting(false);
     }
-    // при успехе компонент заменяется на <Navigate>, сбрасывать submitting не нужно
   }
 
   return (

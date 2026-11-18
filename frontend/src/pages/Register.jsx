@@ -32,7 +32,7 @@ export default function Register() {
       setValues((current) => ({ ...current, [field]: nextValue }));
       setErrors((current) => {
         const nextErrors = { ...current, [field]: undefined };
-        // При изменении пароля совпадение с подтверждением тоже нужно перепроверить.
+
         if (field === 'password') nextErrors.confirmPassword = undefined;
         return nextErrors;
       });

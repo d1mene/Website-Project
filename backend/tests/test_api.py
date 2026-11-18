@@ -9,8 +9,8 @@ from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import main  # noqa: E402
-import storage  # noqa: E402
+import main
+import storage
 
 LOGIN = {"login": "admin", "password": "gadget2024"}
 ORDER = {
@@ -82,7 +82,6 @@ def test_create_order_computes_total_on_server(auth):
     assert o["total"] == 2 * 1990 + 102099
     assert o["itemsCount"] == 3
     assert 10000 <= o["id"] <= 99999
-    # заказ попал в историю
     assert o["id"] in [x["id"] for x in auth.get("/orders").json()]
 
 
