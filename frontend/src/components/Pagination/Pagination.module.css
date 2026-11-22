@@ -26,7 +26,9 @@
   border-radius: 50%;
   background: transparent;
   color: var(--color-blue);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
 .item:hover:not(.current) {
@@ -49,11 +51,16 @@
   position: absolute;
 }
 
-.prev { right: 100%; }
-.next { left: 100%; }
+.prev {
+  right: 100%;
+}
 
-.prev:hover,
-.next:hover {
-  background: var(--color-bg) !important;
-  color: var(--color-blue) !important;
+.next {
+  left: 100%;
+}
+
+.item.prev:hover,
+.item.next:hover {
+  background: var(--color-bg);
+  color: var(--color-blue);
 }

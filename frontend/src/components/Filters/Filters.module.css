@@ -26,7 +26,7 @@
   clear: both;
 }
 
-.priceRow {
+.price-row {
   display: grid;
   grid-template-columns: 128px 128px;
   gap: 30px;

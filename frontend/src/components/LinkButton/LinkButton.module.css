@@ -11,12 +11,24 @@
   transition: color 0.15s;
 }
 
-.medium { font-weight: 500; }
+.medium {
+  font-weight: 500;
+}
 
-.pink { color: var(--color-pink); }
+.pink {
+  color: var(--color-pink);
+}
+
 .pink:hover,
-.pink:active { color: var(--color-pink-dark); }
+.pink:active {
+  color: var(--color-pink-dark);
+}
 
-.blue { color: var(--color-blue); }
+.blue {
+  color: var(--color-blue);
+}
+
 .blue:hover,
-.blue:active { color: var(--color-blue-dark); }
+.blue:active {
+  color: var(--color-blue-dark);
+}

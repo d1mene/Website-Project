@@ -1,10 +1,17 @@
 import styles from './Tabs.module.css';
 
-export default function Tabs({ tabs, value, onChange, label, idPrefix = 'tab' }) {
+export default function Tabs({tabs, value, onChange, label, idPrefix = 'tab'}) {
   function handleKeyDown(e, index) {
     const last = tabs.length - 1;
-    const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[e.key];
-    if (next === undefined) return;
+    const next = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) {
+      return;
+    }
     e.preventDefault();
     onChange(tabs[next].id);
     document.getElementById(`${idPrefix}-${tabs[next].id}`)?.focus();

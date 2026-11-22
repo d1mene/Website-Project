@@ -1,12 +1,20 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { ChevronDownIcon } from '../../icons';
+import {useEffect, useId, useRef, useState} from 'react';
+import {ChevronDownIcon} from '../../icons';
 import styles from './Select.module.css';
 
 /**
  * Выпадающий список. Клавиатура: Enter, пробел и ↓ открывают; ↑ ↓ Home End двигаются по вариантам;
  * Enter или пробел выбирают; Esc и Tab закрывают. options: [{ value, label }].
  */
-export default function Select({ label, required = false, error, options, value, onChange, placeholder = 'Не выбрано' }) {
+export default function Select({
+  label,
+  required = false,
+  error,
+  options,
+  value,
+  onChange,
+  placeholder = 'Не выбрано',
+}) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -16,16 +24,25 @@ export default function Select({ label, required = false, error, options, value,
 
   // клик вне списка закрывает его
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open) {
+      return undefined;
+    }
     const onDown = (e) => {
-      if (!rootRef.current.contains(e.target)) setOpen(false);
+      if (!rootRef.current.contains(e.target)) {
+        setOpen(false);
+      }
     };
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
 
   function openList() {
-    setActive(Math.max(0, options.findIndex((o) => o.value === value)));
+    setActive(
+      Math.max(
+        0,
+        options.findIndex((o) => o.value === value),
+      ),
+    );
     setOpen(true);
   }
 
@@ -45,14 +62,36 @@ export default function Select({ label, required = false, error, options, value,
     }
     const last = options.length - 1;
     switch (e.key) {
-      case 'ArrowDown': e.preventDefault(); setActive((i) => Math.min(i + 1, last)); break;
-      case 'ArrowUp': e.preventDefault(); setActive((i) => Math.max(i - 1, 0)); break;
-      case 'Home': e.preventDefault(); setActive(0); break;
-      case 'End': e.preventDefault(); setActive(last); break;
+      case 'ArrowDown':
+        e.preventDefault();
+        setActive((i) => Math.min(i + 1, last));
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        setActive((i) => Math.max(i - 1, 0));
+        break;
+      case 'Home':
+        e.preventDefault();
+        setActive(0);
+        break;
+      case 'End':
+        e.preventDefault();
+        setActive(last);
+        break;
       case 'Enter':
-      case ' ': e.preventDefault(); if (active >= 0) choose(active); break;
-      case 'Escape': e.preventDefault(); setOpen(false); break;
-      case 'Tab': setOpen(false); break;
+      case ' ':
+        e.preventDefault();
+        if (active >= 0) {
+          choose(active);
+        }
+        break;
+      case 'Escape':
+        e.preventDefault();
+        setOpen(false);
+        break;
+      case 'Tab':
+        setOpen(false);
+        break;
       default:
     }
   }
@@ -74,12 +113,18 @@ export default function Select({ label, required = false, error, options, value,
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? errorId : undefined}
           aria-required={required || undefined}
-          aria-activedescendant={open && active >= 0 ? `${id}-option-${active}` : undefined}
+          aria-activedescendant={
+            open && active >= 0 ? `${id}-option-${active}` : undefined
+          }
           onClick={() => (open ? setOpen(false) : openList())}
           onKeyDown={handleKeyDown}
         >
-          <span className={selected ? styles.value : styles.placeholder}>{selected ? selected.label : placeholder}</span>
-          <ChevronDownIcon className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />
+          <span className={selected ? styles.value : styles.placeholder}>
+            {selected ? selected.label : placeholder}
+          </span>
+          <ChevronDownIcon
+            className={`${styles.chevron} ${open ? styles['chevron-open'] : ''}`}
+          />
         </button>
 
         {open && (
@@ -90,7 +135,7 @@ export default function Select({ label, required = false, error, options, value,
                 id={`${id}-option-${i}`}
                 role="option"
                 aria-selected={o.value === value}
-                className={`${styles.option} ${i === active ? styles.activeOption : ''}`}
+                className={`${styles.option} ${i === active ? styles['active-option'] : ''}`}
                 onMouseEnter={() => setActive(i)}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(i)}

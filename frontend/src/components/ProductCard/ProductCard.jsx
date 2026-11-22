@@ -1,19 +1,32 @@
-import { formatPrice, formatRating } from '../../utils/format';
+import {formatPrice, formatRating} from '../../utils/format';
 import styles from './ProductCard.module.css';
 
 /**
  * good — товар; onOpen — открыть окно с подробностями (в каталоге);
  * footer — кнопка корзины (в каталоге); на главной карточка без обоих.
  */
-export default function ProductCard({ good, footer, onOpen, lightTile = false }) {
+export default function ProductCard({good, footer, onOpen, lightTile = false}) {
   const body = (
     <>
-      <div className={`${styles.tile} ${lightTile ? styles.lightTile : ''}`}>
-        <img className={styles.photo} src={good.image} alt="" width="240" height="240" loading="lazy" />
+      <div
+        className={`${styles.tile} ${lightTile ? styles['light-tile'] : ''}`}
+      >
+        <img
+          className={styles.photo}
+          src={good.image}
+          alt=""
+          width="240"
+          height="240"
+          loading="lazy"
+        />
         {(good.isNew || good.isHit) && (
           <div className={styles.labels}>
-            {good.isNew && <span className={`${styles.label} ${styles.new}`}>Новинка</span>}
-            {good.isHit && <span className={`${styles.label} ${styles.hit}`}>Хит</span>}
+            {good.isNew && (
+              <span className={`${styles.label} ${styles.new}`}>Новинка</span>
+            )}
+            {good.isHit && (
+              <span className={`${styles.label} ${styles.hit}`}>Хит</span>
+            )}
           </div>
         )}
       </div>
@@ -24,7 +37,9 @@ export default function ProductCard({ good, footer, onOpen, lightTile = false })
       </h3>
       <div className={styles.rating}>
         <img src="/images/icons/star.png" alt="" width="20" height="20" />
-        <span aria-label={`Рейтинг ${formatRating(good.rating)} из 5`}>{formatRating(good.rating)}</span>
+        <span aria-label={`Рейтинг ${formatRating(good.rating)} из 5`}>
+          {formatRating(good.rating)}
+        </span>
       </div>
     </>
   );

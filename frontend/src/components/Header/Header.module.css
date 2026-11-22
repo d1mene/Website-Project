@@ -25,13 +25,18 @@
 }
 
 .logo img {
-    display: block;
-    width: 160px;
-    height: auto;
+  display: block;
+  width: 160px;
+  height: auto;
 }
 
-.logo:hover { opacity: 0.8; }
-.logo:active { opacity: 0.6; }
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo:active {
+  opacity: 0.6;
+}
 
 /* В макете последний пункт выступает за край контента на размер своего отступа */
 .nav {

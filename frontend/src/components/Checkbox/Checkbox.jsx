@@ -1,7 +1,13 @@
-import { CheckIcon } from '../../icons';
+import {CheckIcon} from '../../icons';
 import styles from './Checkbox.module.css';
 
-export default function Checkbox({ label, checked, onChange, disabled = false, ariaLabel }) {
+export default function Checkbox({
+  label,
+  checked,
+  onChange,
+  disabled = false,
+  ariaLabel,
+}) {
   return (
     <label className={`${styles.checkbox} ${disabled ? styles.disabled : ''}`}>
       <input

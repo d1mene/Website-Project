@@ -1,10 +1,12 @@
-import { Link } from 'react-router-dom';
-import { formatItems, formatOrderDate, formatPrice } from '../../utils/format';
+import {Link} from 'react-router-dom';
+import {formatItems, formatOrderDate, formatPrice} from '../../utils/format';
 import styles from './OrderHistory.module.css';
 
 // status: 'loading' | 'ready' | 'error'. Строки не кликабельны: это просто текст (ТЗ).
-export default function OrderHistory({ orders, status, onRetry }) {
-  if (status === 'loading') return <p className={styles.message}>Загружаем заказы…</p>;
+export default function OrderHistory({orders, status, onRetry}) {
+  if (status === 'loading') {
+    return <p className={styles.message}>Загружаем заказы…</p>;
+  }
   if (status === 'error') {
     return (
       <div className={styles.message}>
@@ -18,7 +20,7 @@ export default function OrderHistory({ orders, status, onRetry }) {
   if (orders.length === 0) {
     return (
       <div className={styles.message}>
-        <p className={styles.emptyTitle}>Заказов пока нет</p>
+        <p className={styles['empty-title']}>Заказов пока нет</p>
         <p>
           Выберите товары в <Link to="/catalog">каталоге</Link>
         </p>

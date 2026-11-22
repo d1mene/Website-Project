@@ -15,18 +15,20 @@
   border-radius: var(--radius);
   background: var(--color-gray);
   color: var(--color-blue);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.button:disabled {
+  color: var(--color-text-4);
+  cursor: default;
 }
 
 .button:hover:not(:disabled),
 .button:active:not(:disabled) {
   background: var(--color-blue);
   color: var(--color-white);
-}
-
-.button:disabled {
-  color: var(--color-text-4);
-  cursor: default;
 }
 
 .value {

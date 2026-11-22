@@ -32,12 +32,12 @@
   list-style: none;
 }
 
-.listItem {
+.list-item {
   padding: 39px 0;
   border-bottom: 2px solid var(--color-gray);
 }
 
-.listItem:first-child {
+.list-item:first-child {
   padding-top: 0;
 }
 

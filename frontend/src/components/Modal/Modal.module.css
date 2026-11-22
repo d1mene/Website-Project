@@ -34,8 +34,13 @@
   transition: color 0.15s;
 }
 
-.close:hover { color: var(--color-blue-light); }
-.close:active { color: var(--color-blue); }
+.close:hover {
+  color: var(--color-blue-light);
+}
+
+.close:active {
+  color: var(--color-blue);
+}
 
 .message {
   margin: 24px 0 32px;

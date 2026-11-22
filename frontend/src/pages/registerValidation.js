@@ -3,7 +3,7 @@ export const REQUIRED_MESSAGE = 'Заполните обязательное п�
 const LOGIN_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
 // Возвращает объект с ошибками. Пустой объект означает, что форма валидна.
-export function validateRegistration({ login, password, confirmPassword }) {
+export function validateRegistration({login, password, confirmPassword}) {
   const errors = {};
   const normalizedLogin = login.trim();
 

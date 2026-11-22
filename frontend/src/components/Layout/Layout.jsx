@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import {Outlet, useLocation} from 'react-router-dom';
 import Footer from '../Footer/Footer';
 import Header from '../Header/Header';
 import styles from './Layout.module.css';
@@ -10,11 +10,11 @@ const BACKGROUNDS = {
 };
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const {pathname} = useLocation();
   return (
     <>
       <Header />
-      <main className={styles.main} style={{ background: BACKGROUNDS[pathname] }}>
+      <main className={styles.main} style={{background: BACKGROUNDS[pathname]}}>
         <Outlet />
       </main>
       <Footer />

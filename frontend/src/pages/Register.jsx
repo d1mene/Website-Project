@@ -1,20 +1,25 @@
-import { useRef, useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import {useRef, useState} from 'react';
+import {Link, Navigate} from 'react-router-dom';
 import Button from '../components/Button/Button';
-import Modal, { ModalActions, ModalMessage } from '../components/Modal/Modal';
+import Modal, {ModalActions, ModalMessage} from '../components/Modal/Modal';
 import TextField from '../components/TextField/TextField';
-import { useAuth } from '../context/AuthContext';
-import { api } from '../../../gadget_hub_registration_patch/src/api/client';
-import { usePageTitle } from '../hooks/usePageTitle';
-import { validateRegistration } from './registerValidation';
+import {useAuth} from '../context/AuthContext';
+import {api} from '../api/client';
+import {usePageTitle} from '../hooks/usePageTitle';
+import {validateRegistration} from './registerValidation';
 import styles from './Register.module.css';
 
-const SERVER_ERROR = 'Не удалось связаться с сервером. Попробуйте ещё раз позже';
+const SERVER_ERROR =
+  'Не удалось связаться с сервером. Попробуйте ещё раз позже';
 
 export default function Register() {
   usePageTitle('Регистрация');
-  const { user, loading } = useAuth();
-  const [values, setValues] = useState({ login: '', password: '', confirmPassword: '' });
+  const {user, loading} = useAuth();
+  const [values, setValues] = useState({
+    login: '',
+    password: '',
+    confirmPassword: '',
+  });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [registered, setRegistered] = useState(false);
@@ -24,16 +29,20 @@ export default function Register() {
   const passwordRef = useRef(null);
   const confirmPasswordRef = useRef(null);
 
-  if (!loading && user) return <Navigate to="/" replace />;
+  if (!loading && user) {
+    return <Navigate to="/" replace />;
+  }
 
   function handleChange(field) {
     return (event) => {
       const nextValue = event.target.value;
-      setValues((current) => ({ ...current, [field]: nextValue }));
+      setValues((current) => ({...current, [field]: nextValue}));
       setErrors((current) => {
-        const nextErrors = { ...current, [field]: undefined };
+        const nextErrors = {...current, [field]: undefined};
 
-        if (field === 'password') nextErrors.confirmPassword = undefined;
+        if (field === 'password') {
+          nextErrors.confirmPassword = undefined;
+        }
         return nextErrors;
       });
     };
@@ -41,7 +50,9 @@ export default function Register() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (submitting || registered) return;
+    if (submitting || registered) {
+      return;
+    }
 
     const found = validateRegistration(values);
     setErrors(found);
@@ -61,9 +72,13 @@ export default function Register() {
       setRegistered(true);
     } catch (error) {
       if (error.status === 409) {
-        setModalText('Пользователь с таким логином уже существует. Выберите другой логин.');
+        setModalText(
+          'Пользователь с таким логином уже существует. Выберите другой логин.',
+        );
       } else if (error.status === 422) {
-        setModalText('Проверьте логин и пароль: данные не соответствуют требованиям.');
+        setModalText(
+          'Проверьте логин и пароль: данные не соответствуют требованиям.',
+        );
       } else {
         setModalText(SERVER_ERROR);
       }
@@ -115,11 +130,18 @@ export default function Register() {
         />
 
         {registered ? (
-          <p className={styles.successMessage} role="status">
-            Успешная регистрация! <Link to="/login" className={styles.successLink}>Войдите в аккаунт</Link>
+          <p className={styles['success-message']} role="status">
+            Успешная регистрация!{' '}
+            <Link to="/login" className={styles['success-link']}>
+              Войдите в аккаунт
+            </Link>
           </p>
         ) : (
-          <Button type="submit" aria-disabled={submitting || undefined} className={styles.submit}>
+          <Button
+            type="submit"
+            aria-disabled={submitting || undefined}
+            className={styles.submit}
+          >
             Зарегистрироваться
           </Button>
         )}

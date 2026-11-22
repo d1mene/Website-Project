@@ -1,8 +1,11 @@
-import { forwardRef, useId } from 'react';
+import {forwardRef, useId} from 'react';
 import styles from './TextField.module.css';
 
 // label — подпись, required — розовая звёздочка справа, error — текст ошибки под полем
-const TextField = forwardRef(function TextField({ label, required = false, error, className = '', ...inputProps }, ref) {
+const TextField = forwardRef(function TextFieldInput(
+  {label, required = false, error, className = '', ...inputProps},
+  ref,
+) {
   const id = useId();
   const errorId = `${id}-error`;
   return (

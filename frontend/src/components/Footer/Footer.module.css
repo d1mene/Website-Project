@@ -55,7 +55,9 @@
 .social {
   display: block;
   border-radius: 50%;
-  transition: opacity 0.15s, transform 0.15s;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
 }
 
 .social:hover {

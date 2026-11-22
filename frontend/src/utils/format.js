@@ -12,8 +12,12 @@ export function formatRating(rating) {
 export function pluralize(n, forms) {
   const mod10 = n % 10;
   const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return forms[0];
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return forms[1];
+  if (mod10 === 1 && mod100 !== 11) {
+    return forms[0];
+  }
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return forms[1];
+  }
   return forms[2];
 }
 
@@ -31,5 +35,7 @@ export function formatOrderDate(iso) {
 
 // «Смартфон Samsung…» -> «смартфон Samsung…» для фразы «хотите удалить …»; аббревиатуры и латиницу не трогаем
 export function lowerFirst(text) {
-  return /^[А-ЯЁ][а-яё]/.test(text) ? text[0].toLowerCase() + text.slice(1) : text;
+  return /^[А-ЯЁ][а-яё]/.test(text)
+    ? text[0].toLowerCase() + text.slice(1)
+    : text;
 }

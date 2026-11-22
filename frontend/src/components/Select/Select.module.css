@@ -29,13 +29,24 @@
   text-align: left;
   color: var(--color-text);
   outline: none;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 
-.placeholder { color: var(--color-text-4); }
-.value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.placeholder {
+  color: var(--color-text-4);
+}
 
-.filled { background: var(--color-bg); }
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filled {
+  background: var(--color-bg);
+}
 
 .button:hover,
 .button:focus-visible {
@@ -64,7 +75,9 @@
   transition: transform 0.15s;
 }
 
-.chevronOpen { transform: rotate(180deg); }
+.chevron-open {
+  transform: rotate(180deg);
+}
 
 .list {
   position: absolute;
@@ -90,7 +103,9 @@
   cursor: pointer;
 }
 
-.activeOption { background: var(--color-gray-blue); }
+.active-option {
+  background: var(--color-gray-blue);
+}
 
 .error {
   margin-top: 4px;

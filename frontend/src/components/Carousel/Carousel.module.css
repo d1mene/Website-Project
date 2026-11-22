@@ -31,8 +31,13 @@
   z-index: 3;
 }
 
-.prev { left: -49px; }
-.next { right: -63px; }
+.prev {
+  left: -49px;
+}
+
+.next {
+  right: -63px;
+}
 
 .arrow:hover,
 .arrow:active {

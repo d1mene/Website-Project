@@ -13,7 +13,7 @@
   z-index: 0;
   border-radius: 32px;
   background: var(--color-white);
-  box-shadow: 0 8px 32px rgba(12, 54, 138, 0.14);
+  box-shadow: 0 8px 32px rgb(12 54 138 / 0.14);
   opacity: 0;
   transition: opacity 0.15s;
   pointer-events: none;
@@ -41,7 +41,7 @@
   background: var(--color-tile);
 }
 
-.lightTile {
+.light-tile {
   background: var(--color-bg);
 }
 
@@ -71,8 +71,13 @@
   color: var(--color-white);
 }
 
-.new { background: var(--color-green); }
-.hit { background: var(--color-pink); }
+.new {
+  background: var(--color-green);
+}
+
+.hit {
+  background: var(--color-pink);
+}
 
 .price {
   margin-top: 9px;

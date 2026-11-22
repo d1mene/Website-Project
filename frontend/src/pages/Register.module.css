@@ -6,7 +6,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: var(--color-bg-login) url('/images/login-bg.png') center top / cover no-repeat;
+  background: var(--color-bg-login) url('/images/login-bg.png') center top /
+    cover no-repeat;
 }
 
 .title {
@@ -31,23 +32,23 @@
   align-self: flex-start;
 }
 
-.successMessage {
+.success-message {
   align-self: flex-start;
   font-size: var(--fs-14);
   line-height: 21px;
   color: var(--color-text-2);
 }
 
-.successLink {
+.success-link {
   color: var(--color-blue);
   text-decoration: none;
 }
 
-.successLink:hover {
+.success-link:hover {
   text-decoration: underline;
 }
 
-@media (max-width: 520px) {
+@media (width <= 520px) {
   .page {
     min-height: 100vh;
     padding: 100px 16px 48px;

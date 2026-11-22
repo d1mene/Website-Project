@@ -1,7 +1,7 @@
 import styles from './Radio.module.css';
 
 // options: [{ value, label }]. Стрелки на клавиатуре переключают варианты (это умеет сам браузер для radio с одним name).
-export default function RadioGroup({ legend, name, options, value, onChange }) {
+export default function RadioGroup({legend, name, options, value, onChange}) {
   return (
     <fieldset className={styles.group}>
       <legend className={styles.legend}>{legend}</legend>

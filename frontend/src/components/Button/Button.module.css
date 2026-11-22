@@ -15,17 +15,33 @@
   transition: background-color 0.15s;
 }
 
-.blue { background: var(--color-blue); }
-.blue:hover:not(:disabled):not([aria-disabled='true']),
-.blue:active:not(:disabled):not([aria-disabled='true']) { background: var(--color-blue-dark); }
-.blue:disabled,
-.blue[aria-disabled='true'] { background: var(--color-blue-light); }
+.blue {
+  background: var(--color-blue);
+}
 
-.pink { background: var(--color-pink); }
-.pink:hover:not(:disabled):not([aria-disabled='true']),
-.pink:active:not(:disabled):not([aria-disabled='true']) { background: var(--color-pink-dark); }
+.blue:disabled,
+.blue[aria-disabled='true'] {
+  background: var(--color-blue-light);
+}
+
+.blue:hover:not(:disabled, [aria-disabled='true']),
+.blue:active:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-blue-dark);
+}
+
+.pink {
+  background: var(--color-pink);
+}
+
 .pink:disabled,
-.pink[aria-disabled='true'] { background: var(--color-pink-light); }
+.pink[aria-disabled='true'] {
+  background: var(--color-pink-light);
+}
+
+.pink:hover:not(:disabled, [aria-disabled='true']),
+.pink:active:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-pink-dark);
+}
 
 .button:disabled,
 .button[aria-disabled='true'] {

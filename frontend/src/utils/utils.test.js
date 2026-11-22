@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { visibleItems, shiftIndex } from '../components/Carousel/carouselUtils';
-import { formatPrice, formatRating } from './format';
-import { pickHits, pickNew } from './goodsSelectors';
+import {describe, expect, it} from 'vitest';
+import {visibleItems, shiftIndex} from '../components/Carousel/carouselUtils';
+import {formatPrice, formatRating} from './format';
+import {pickHits, pickNew} from './goodsSelectors';
 
 describe('format', () => {
   it('цена без разделителей, как в макете', () => {
@@ -37,17 +37,19 @@ describe('карусель', () => {
   });
   it('полный круг возвращает на то же место', () => {
     let s = 0;
-    for (let i = 0; i < 4; i++) s = shiftIndex(s, 1, 4);
+    for (let i = 0; i < 4; i++) {
+      s = shiftIndex(s, 1, 4);
+    }
     expect(s).toBe(0);
   });
 });
 
 describe('goodsSelectors', () => {
   const goods = [
-    { id: 1, isHit: true, isNew: false, popularity: 50 },
-    { id: 2, isHit: true, isNew: true, popularity: 90 },
-    { id: 3, isHit: false, isNew: true, popularity: 70 },
-    { id: 4, isHit: false, isNew: false, popularity: 99 },
+    {id: 1, isHit: true, isNew: false, popularity: 50},
+    {id: 2, isHit: true, isNew: true, popularity: 90},
+    {id: 3, isHit: false, isNew: true, popularity: 70},
+    {id: 4, isHit: false, isNew: false, popularity: 99},
   ];
   it('хиты: только isHit, по убыванию популярности', () => {
     expect(pickHits(goods).map((g) => g.id)).toEqual([2, 1]);

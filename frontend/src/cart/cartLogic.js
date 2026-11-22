@@ -1,7 +1,11 @@
 export function buildCartRows(goods, items) {
   return goods
     .filter((g) => items[g.id] > 0)
-    .map((good) => ({ good, qty: items[good.id], sum: good.price * items[good.id] }));
+    .map((good) => ({
+      good,
+      qty: items[good.id],
+      sum: good.price * items[good.id],
+    }));
 }
 
 export function selectedRows(rows, deselected) {
@@ -9,12 +13,15 @@ export function selectedRows(rows, deselected) {
 }
 
 export function totals(rows) {
-  return rows.reduce((acc, r) => ({ count: acc.count + r.qty, sum: acc.sum + r.sum }), { count: 0, sum: 0 });
+  return rows.reduce(
+    (acc, r) => ({count: acc.count + r.qty, sum: acc.sum + r.sum}),
+    {count: 0, sum: 0},
+  );
 }
 
 export function buildOrderPayload(values, rows) {
   return {
-    items: rows.map((r) => ({ goodId: r.good.id, qty: r.qty })),
+    items: rows.map((r) => ({goodId: r.good.id, qty: r.qty})),
     email: values.email.trim(),
     phone: values.phone.trim() || null,
     delivery: values.delivery,

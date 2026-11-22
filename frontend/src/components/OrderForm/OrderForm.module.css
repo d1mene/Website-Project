@@ -16,15 +16,28 @@
   gap: 32px;
 }
 
-.wide { width: 604px; }
-.narrow { width: 286px; }
+.wide {
+  width: 604px;
+}
+
+.narrow {
+  width: 286px;
+}
 
 /* поправки к общему отступу между блоками: так расстояния совпадают с макетом */
-.radio { margin-top: -2px; }
-.address { margin-top: 2px; }
-.payment { margin-top: 3px; }
+.radio {
+  margin-top: -2px;
+}
 
-.formError {
+.address {
+  margin-top: 2px;
+}
+
+.payment {
+  margin-top: 3px;
+}
+
+.form-error {
   font-size: var(--fs-14);
   line-height: 20px;
   color: var(--color-pink);

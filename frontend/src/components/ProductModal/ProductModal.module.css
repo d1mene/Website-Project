@@ -55,9 +55,17 @@
   color: var(--color-white);
 }
 
-.label + .label { margin-left: 8px; }
-.new { background: var(--color-green); }
-.hit { background: var(--color-pink); }
+.label + .label {
+  margin-left: 8px;
+}
+
+.new {
+  background: var(--color-green);
+}
+
+.hit {
+  background: var(--color-pink);
+}
 
 .description {
   margin-top: 32px;
@@ -67,7 +75,7 @@
   overflow-wrap: anywhere;
 }
 
-.specsTitle {
+.specs-title {
   margin-top: 25px;
   font-size: var(--fs-20);
   font-weight: 500;

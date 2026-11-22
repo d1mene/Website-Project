@@ -1,11 +1,16 @@
-import { formatPrice, formatRating } from '../../utils/format';
+import {formatPrice, formatRating} from '../../utils/format';
 import CartControl from '../CartControl/CartControl';
 import Modal from '../Modal/Modal';
 import styles from './ProductModal.module.css';
 
-export default function ProductModal({ good, onClose }) {
+export default function ProductModal({good, onClose}) {
   return (
-    <Modal label={good.name} onClose={onClose} width={1304} padding="106px 138px 93px">
+    <Modal
+      label={good.name}
+      onClose={onClose}
+      width={1304}
+      padding="106px 138px 93px"
+    >
       <div className={styles.layout}>
         <div className={styles.photo}>
           <img src={good.image} alt="" width="392" height="392" />
@@ -16,14 +21,20 @@ export default function ProductModal({ good, onClose }) {
 
           <div className={styles.meta}>
             <img src="/images/icons/star.png" alt="" width="20" height="20" />
-            <span aria-label={`Рейтинг ${formatRating(good.rating)} из 5`}>{formatRating(good.rating)}</span>
-            {good.isNew && <span className={`${styles.label} ${styles.new}`}>Новинка</span>}
-            {good.isHit && <span className={`${styles.label} ${styles.hit}`}>Хит</span>}
+            <span aria-label={`Рейтинг ${formatRating(good.rating)} из 5`}>
+              {formatRating(good.rating)}
+            </span>
+            {good.isNew && (
+              <span className={`${styles.label} ${styles.new}`}>Новинка</span>
+            )}
+            {good.isHit && (
+              <span className={`${styles.label} ${styles.hit}`}>Хит</span>
+            )}
           </div>
 
           <p className={styles.description}>{good.description}</p>
 
-          <h3 className={styles.specsTitle}>Характеристики</h3>
+          <h3 className={styles['specs-title']}>Характеристики</h3>
           <dl className={styles.specs}>
             {good.specs.map((spec) => (
               <div key={spec.name} className={styles.spec}>

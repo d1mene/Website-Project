@@ -1,38 +1,46 @@
-import { useRef, useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import {useRef, useState} from 'react';
+import {Link, Navigate} from 'react-router-dom';
 import Button from '../components/Button/Button';
-import Modal, { ModalActions, ModalMessage } from '../components/Modal/Modal';
+import Modal, {ModalActions, ModalMessage} from '../components/Modal/Modal';
 import TextField from '../components/TextField/TextField';
-import { useAuth } from '../context/AuthContext';
-import { validateLogin } from './loginValidation';
+import {useAuth} from '../context/AuthContext';
+import {validateLogin} from './loginValidation';
 import styles from './Login.module.css';
-import { usePageTitle } from '../hooks/usePageTitle';
+import {usePageTitle} from '../hooks/usePageTitle';
 
-const WRONG_CREDENTIALS = 'Такого пользователя нет, возможно неправильный логин или пароль — проверьте данные';
-const SERVER_ERROR = 'Не удалось связаться с сервером. Попробуйте ещё раз позже';
+const WRONG_CREDENTIALS =
+  'Такого пользователя нет, возможно неправильный логин или пароль — проверьте данные';
+const SERVER_ERROR =
+  'Не удалось связаться с сервером. Попробуйте ещё раз позже';
 
 export default function Login() {
   usePageTitle('Вход');
-  const { user, loading, login } = useAuth();
-  const [values, setValues] = useState({ login: '', password: '' });
+  const {user, loading, login} = useAuth();
+  const [values, setValues] = useState({login: '', password: ''});
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [modalText, setModalText] = useState(null);
   const loginRef = useRef(null);
   const passwordRef = useRef(null);
 
-  if (!loading && user) return <Navigate to="/" replace />;
+  if (!loading && user) {
+    return <Navigate to="/" replace />;
+  }
 
   function handleChange(field) {
     return (e) => {
-      setValues((v) => ({ ...v, [field]: e.target.value }));
-      if (errors[field]) setErrors((er) => ({ ...er, [field]: undefined }))
+      setValues((v) => ({...v, [field]: e.target.value}));
+      if (errors[field]) {
+        setErrors((er) => ({...er, [field]: undefined}));
+      }
     };
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting) {
+      return;
+    }
 
     const found = validateLogin(values);
     setErrors(found);
@@ -77,8 +85,14 @@ export default function Login() {
           error={errors.password}
           ref={passwordRef}
         />
-        <Link to="/register" className={styles.registerLink}>Зарегистрироваться</Link>
-        <Button type="submit" aria-disabled={submitting || undefined} className={styles.submit}>
+        <Link to="/register" className={styles['register-link']}>
+          Зарегистрироваться
+        </Link>
+        <Button
+          type="submit"
+          aria-disabled={submitting || undefined}
+          className={styles.submit}
+        >
           Войти
         </Button>
       </form>

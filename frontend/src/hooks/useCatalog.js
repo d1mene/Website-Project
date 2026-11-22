@@ -1,6 +1,12 @@
-import { useCallback, useMemo, useState } from 'react';
+import {useCallback, useMemo, useState} from 'react';
 import {
-  DEFAULT_SORT, EMPTY_FILTERS, filterGoods, getFilterOptions, paginate, priceBounds, sortGoods,
+  DEFAULT_SORT,
+  EMPTY_FILTERS,
+  filterGoods,
+  getFilterOptions,
+  paginate,
+  priceBounds,
+  sortGoods,
 } from '../catalog/catalogLogic';
 
 /**
@@ -17,7 +23,10 @@ export function useCatalog(goods) {
 
   const options = useMemo(() => getFilterOptions(goods), [goods]);
   const bounds = useMemo(() => priceBounds(goods), [goods]);
-  const matching = useMemo(() => sortGoods(filterGoods(goods, applied), sort), [goods, applied, sort]);
+  const matching = useMemo(
+    () => sortGoods(filterGoods(goods, applied), sort),
+    [goods, applied, sort],
+  );
   const pageData = paginate(matching, page);
 
   const changeSort = useCallback((id) => {
@@ -25,11 +34,19 @@ export function useCatalog(goods) {
     setPage(1);
   }, []);
 
-  const setPrice = useCallback((field, value) => setDraft((d) => ({ ...d, [field]: value })), []);
+  const setPrice = useCallback(
+    (field, value) => setDraft((d) => ({...d, [field]: value})),
+    [],
+  );
 
   const toggle = useCallback(
     (field, value) =>
-      setDraft((d) => ({ ...d, [field]: d[field].includes(value) ? d[field].filter((v) => v !== value) : [...d[field], value] })),
+      setDraft((d) => ({
+        ...d,
+        [field]: d[field].includes(value)
+          ? d[field].filter((v) => v !== value)
+          : [...d[field], value],
+      })),
     [],
   );
 
@@ -45,10 +62,19 @@ export function useCatalog(goods) {
   }, []);
 
   return {
-    sort, changeSort,
-    draft, setPrice, toggle, apply, reset,
-    options, bounds,
-    items: pageData.items, page: pageData.page, totalPages: pageData.totalPages, total: matching.length,
+    sort,
+    changeSort,
+    draft,
+    setPrice,
+    toggle,
+    apply,
+    reset,
+    options,
+    bounds,
+    items: pageData.items,
+    page: pageData.page,
+    totalPages: pageData.totalPages,
+    total: matching.length,
     setPage,
   };
 }

@@ -30,7 +30,9 @@
   font-size: var(--fs-16);
   color: var(--color-text);
   outline: none;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 
 .input::placeholder {

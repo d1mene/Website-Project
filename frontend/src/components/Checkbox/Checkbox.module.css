@@ -53,6 +53,18 @@
   color: var(--color-blue-dark);
 }
 
+/* флажок без подписи: без отступов, чтобы квадрат стоял ровно по сетке */
+.checkbox:not(:has(.label)) {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  align-items: center;
+  background: none;
+}
+
 .checkbox:has(.input:focus-visible) {
   outline: 2px solid var(--color-blue-light);
   outline-offset: -2px;
@@ -65,18 +77,6 @@
 
 .disabled:hover {
   background: transparent;
-}
-
-/* флажок без подписи: без отступов, чтобы квадрат стоял ровно по сетке */
-.checkbox:not(:has(.label)) {
-  width: 20px;
-  min-height: 20px;
-  height: 20px;
-  margin: 0;
-  padding: 0;
-  gap: 0;
-  align-items: center;
-  background: none;
 }
 
 .checkbox:not(:has(.label)) .box {

@@ -17,7 +17,7 @@
 /* невыбранный вариант выглядит как ссылка с пунктирным подчёркиванием */
 .label {
   padding-bottom: 1px;
-  border-bottom: 1px dashed currentColor;
+  border-bottom: 1px dashed currentcolor;
 }
 
 .chip:hover:not(.active),

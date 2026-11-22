@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { CloseIcon } from '../../icons';
+import {useEffect, useRef} from 'react';
+import {createPortal} from 'react-dom';
+import {CloseIcon} from '../../icons';
 import styles from './Modal.module.css';
 
 const FOCUSABLE =
@@ -12,7 +12,7 @@ const FOCUSABLE =
  * а после закрытия фокус возвращается на прежний элемент.
  */
 // width и padding нужны широким окнам (карточка товара); по умолчанию окно 556px с отступами 56px
-export default function Modal({ onClose, label, width, padding, children }) {
+export default function Modal({onClose, label, width, padding, children}) {
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose; // эффект не перезапускается, когда родитель передаёт новую функцию
@@ -29,7 +29,9 @@ export default function Modal({ onClose, label, width, padding, children }) {
     const prevOverflow = html.style.overflow;
     const prevGutter = html.style.scrollbarGutter;
     html.style.overflow = 'hidden';
-    if (hadScrollbar) html.style.scrollbarGutter = 'stable';
+    if (hadScrollbar) {
+      html.style.scrollbarGutter = 'stable';
+    }
 
     function onKeyDown(e) {
       if (e.key === 'Escape') {
@@ -37,7 +39,9 @@ export default function Modal({ onClose, label, width, padding, children }) {
         onCloseRef.current();
         return;
       }
-      if (e.key !== 'Tab') return;
+      if (e.key !== 'Tab') {
+        return;
+      }
       const nodes = [...dialog.querySelectorAll(FOCUSABLE)];
       if (nodes.length === 0) {
         e.preventDefault();
@@ -45,7 +49,10 @@ export default function Modal({ onClose, label, width, padding, children }) {
       }
       const first = nodes[0];
       const last = nodes[nodes.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      if (
+        e.shiftKey &&
+        (document.activeElement === first || document.activeElement === dialog)
+      ) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -56,7 +63,9 @@ export default function Modal({ onClose, label, width, padding, children }) {
 
     // Если фокус каким-то образом оказался вне окна (например, на body), возвращаем его внутрь
     function onFocusIn(e) {
-      if (!dialog.contains(e.target)) dialog.focus();
+      if (!dialog.contains(e.target)) {
+        dialog.focus();
+      }
     }
 
     document.addEventListener('keydown', onKeyDown);
@@ -72,7 +81,9 @@ export default function Modal({ onClose, label, width, padding, children }) {
 
   // mousedown, а не click: выделение текста, закончившееся за пределами окна, его не закроет
   function handleOverlayMouseDown(e) {
-    if (e.target === e.currentTarget) onClose();
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
   }
 
   return createPortal(
@@ -80,13 +91,18 @@ export default function Modal({ onClose, label, width, padding, children }) {
       <div
         ref={dialogRef}
         className={styles.dialog}
-        style={{ width, padding }}
+        style={{width, padding}}
         role="dialog"
         aria-modal="true"
         aria-label={label}
         tabIndex={-1}
       >
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Закрыть">
+        <button
+          type="button"
+          className={styles.close}
+          onClick={onClose}
+          aria-label="Закрыть"
+        >
           <CloseIcon />
         </button>
         {children}
@@ -97,10 +113,10 @@ export default function Modal({ onClose, label, width, padding, children }) {
 }
 
 // Типовое содержимое: крупный текст и ряд кнопок справа (как в окнах макета)
-export function ModalMessage({ children }) {
+export function ModalMessage({children}) {
   return <p className={styles.message}>{children}</p>;
 }
 
-export function ModalActions({ children }) {
+export function ModalActions({children}) {
   return <div className={styles.actions}>{children}</div>;
 }

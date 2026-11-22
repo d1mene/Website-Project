@@ -46,7 +46,7 @@
   text-align: center;
 }
 
-.emptyTitle {
+.empty-title {
   font-size: var(--fs-24);
   font-weight: 500;
   color: var(--color-text);

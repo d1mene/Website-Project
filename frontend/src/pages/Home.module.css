@@ -49,7 +49,7 @@
   background: var(--color-card-gray);
 }
 
-.advantageIcon {
+.advantage-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,17 +57,17 @@
   height: 72px;
 }
 
-.advantageText {
+.advantage-text {
   font-size: var(--fs-24);
   font-weight: 500;
   line-height: 32px;
 }
 
-.contactsBlock {
+.contacts-block {
   margin-top: 102px;
 }
 
-.contactsBlock .heading {
+.contacts-block .heading {
   margin-bottom: 38px;
 }
 
@@ -82,11 +82,11 @@
   color: var(--color-text);
 }
 
-a.contact:hover {
+.contact:any-link:hover {
   color: var(--color-blue);
 }
 
-.contactIcon {
+.contact-icon {
   display: flex;
   align-items: center;
   justify-content: center;

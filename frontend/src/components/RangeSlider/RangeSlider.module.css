@@ -17,10 +17,8 @@
 /* центр кружка движется от 10px до (ширина - 10px), поэтому зелёный участок считаем с тем же отступом */
 .range {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(10px + (100% - 20px) * var(--from));
-  right: calc(10px + (100% - 20px) * (1 - var(--to)));
+  inset: 0 calc(10px + (100% - 20px) * (1 - var(--to))) 0
+    calc(10px + (100% - 20px) * var(--from));
   background: var(--color-green);
 }
 
@@ -33,7 +31,6 @@
   margin: 0;
   background: none;
   appearance: none;
-  -webkit-appearance: none;
   pointer-events: none; /* клики ловят только сами кружки */
 }
 
@@ -54,7 +51,7 @@
   background: var(--color-blue);
   cursor: pointer;
   pointer-events: auto;
-  -webkit-appearance: none;
+  appearance: none;
   transition: background-color 0.15s;
 }
 
@@ -70,12 +67,23 @@
 }
 
 .input:hover::-webkit-slider-thumb,
-.input:active::-webkit-slider-thumb { background: var(--color-blue-dark); }
+.input:active::-webkit-slider-thumb {
+  background: var(--color-blue-dark);
+}
+
 .input:hover::-moz-range-thumb,
-.input:active::-moz-range-thumb { background: var(--color-blue-dark); }
+.input:active::-moz-range-thumb {
+  background: var(--color-blue-dark);
+}
 
 .input:focus-visible {
   outline: none;
 }
-.input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--color-blue-light); }
-.input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--color-blue-light); }
+
+.input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--color-blue-light);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--color-blue-light);
+}

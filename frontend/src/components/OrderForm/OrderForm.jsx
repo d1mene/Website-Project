@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { EMPTY_ORDER, validateOrder } from '../../cart/orderValidation';
+import {useEffect, useRef, useState} from 'react';
+import {EMPTY_ORDER, validateOrder} from '../../cart/orderValidation';
 import Button from '../Button/Button';
 import Checkbox from '../Checkbox/Checkbox';
 import RadioGroup from '../Radio/RadioGroup';
@@ -8,19 +8,19 @@ import TextField from '../TextField/TextField';
 import styles from './OrderForm.module.css';
 
 const DELIVERY = [
-  { value: 'pickup', label: 'Самовывоз' },
-  { value: 'delivery', label: 'Доставка' },
+  {value: 'pickup', label: 'Самовывоз'},
+  {value: 'delivery', label: 'Доставка'},
 ];
 const PAYMENT = [
-  { value: 'card', label: 'По карте' },
-  { value: 'cash', label: 'Наличными' },
+  {value: 'card', label: 'По карте'},
+  {value: 'cash', label: 'Наличными'},
 ];
 
 /**
  * Форма оформления заказа. onSubmit вызывается только с валидными данными.
  * Обязательные поля: e-mail, способ оплаты и (при доставке) адрес. Телефон необязателен.
  */
-export default function OrderForm({ onSubmit, submitting, formError }) {
+export default function OrderForm({onSubmit, submitting, formError}) {
   const [values, setValues] = useState(EMPTY_ORDER);
   const [errors, setErrors] = useState({});
   const [attempt, setAttempt] = useState(0);
@@ -28,18 +28,24 @@ export default function OrderForm({ onSubmit, submitting, formError }) {
 
   // После неудачной попытки отправки переводим фокус на первое поле с ошибкой
   useEffect(() => {
-    if (attempt > 0) formRef.current.querySelector('[aria-invalid="true"]')?.focus();
+    if (attempt > 0) {
+      formRef.current.querySelector('[aria-invalid="true"]')?.focus();
+    }
   }, [attempt]);
 
   // Ошибка у поля исчезает, как только человек начал его исправлять
   function change(field, value) {
-    setValues((v) => ({ ...v, [field]: value }));
-    if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }));
+    setValues((v) => ({...v, [field]: value}));
+    if (errors[field]) {
+      setErrors((e) => ({...e, [field]: undefined}));
+    }
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting) {
+      return;
+    }
     const found = validateOrder(values);
     setErrors(found);
     if (Object.keys(found).length > 0) {
@@ -50,7 +56,12 @@ export default function OrderForm({ onSubmit, submitting, formError }) {
   }
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form
+      ref={formRef}
+      className={styles.form}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <div className={styles.row}>
         <TextField
           label="Телефон"
@@ -58,7 +69,9 @@ export default function OrderForm({ onSubmit, submitting, formError }) {
           type="tel"
           autoComplete="tel"
           value={values.phone}
-          onChange={(e) => change('phone', e.target.value.replace(/[^\d+()\-\s]/g, ''))}
+          onChange={(e) =>
+            change('phone', e.target.value.replace(/[^\d+()\-\s]/g, ''))
+          }
           error={errors.phone}
         />
         <TextField
@@ -81,7 +94,9 @@ export default function OrderForm({ onSubmit, submitting, formError }) {
           value={values.delivery}
           onChange={(v) => {
             change('delivery', v);
-            if (v === 'pickup') setErrors((e) => ({ ...e, address: undefined }));
+            if (v === 'pickup') {
+              setErrors((e) => ({...e, address: undefined}));
+            }
           }}
         />
       </div>
@@ -112,15 +127,23 @@ export default function OrderForm({ onSubmit, submitting, formError }) {
         />
       </div>
 
-      <Checkbox label="Нужна упаковка" checked={values.packaging} onChange={(e) => change('packaging', e.target.checked)} />
+      <Checkbox
+        label="Нужна упаковка"
+        checked={values.packaging}
+        onChange={(e) => change('packaging', e.target.checked)}
+      />
 
       {formError && (
-        <p className={styles.formError} role="alert">
+        <p className={styles['form-error']} role="alert">
           {formError}
         </p>
       )}
 
-      <Button type="submit" aria-disabled={submitting || undefined} className={styles.submit}>
+      <Button
+        type="submit"
+        aria-disabled={submitting || undefined}
+        className={styles.submit}
+      >
         Оформить заказ
       </Button>
     </form>
