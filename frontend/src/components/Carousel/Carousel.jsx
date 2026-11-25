@@ -3,10 +3,6 @@ import {ChevronIcon} from '../../icons';
 import {shiftIndex, visibleItems} from './carouselUtils';
 import styles from './Carousel.module.css';
 
-/**
- * Закольцованная карусель: видно `visible` элементов, стрелки сдвигают на один.
- * Анимаций нет (так требует ТЗ), список просто пересобирается.
- */
 export default function Carousel({items, renderItem, visible = 3, label}) {
   const [start, setStart] = useState(0);
   const canScroll = items.length > visible;

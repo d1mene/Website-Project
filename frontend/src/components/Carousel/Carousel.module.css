@@ -12,7 +12,6 @@
   list-style: none;
 }
 
-/* Стрелки стоят вне сетки карточек; позиции сняты с макета */
 .arrow {
   position: absolute;
   top: 50%;

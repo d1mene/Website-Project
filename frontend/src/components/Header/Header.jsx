@@ -5,7 +5,6 @@ import {useCart} from '../../context/CartContext';
 import {CartIcon, CatalogIcon, UserIcon} from '../../icons';
 import styles from './Header.module.css';
 
-// NavLink сам добавляет класс "active" на текущем разделе
 const navClass = ({isActive}) =>
   `${styles.item} ${isActive ? styles.active : ''}`;
 
@@ -15,7 +14,6 @@ export default function Header() {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
 
-  // Тень под шапкой появляется, когда страница прокручена (вариант "Header (scroll)" из макета)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 0);
     onScroll();

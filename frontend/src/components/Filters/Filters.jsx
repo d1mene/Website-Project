@@ -8,10 +8,6 @@ import styles from './Filters.module.css';
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 const digitsOnly = (value) => value.replace(/\D/g, '');
 
-/**
- * Форма фильтров. Меняет «черновик»; в каталоге он применяется только по кнопке «Показать».
- * bounds — минимальная и максимальная цена среди всех товаров.
- */
 export default function Filters({
   draft,
   bounds,
@@ -21,7 +17,6 @@ export default function Filters({
   onApply,
   onReset,
 }) {
-  // Значения ползунка: пустое поле = край диапазона, лишнее обрезается
   const from = clamp(
     parsePrice(draft.priceFrom) ?? bounds.min,
     bounds.min,
