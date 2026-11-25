@@ -15,7 +15,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        {/* Каталог и корзина доступны только после входа */}
+        {}
         <Route
           path="/catalog"
           element={

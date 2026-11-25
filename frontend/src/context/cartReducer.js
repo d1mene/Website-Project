@@ -1,8 +1,4 @@
-// Чистая логика корзины (без React), её легко проверять тестами.
-// Состояние: { owner, items }, где items = { [goodId]: количество }.
-// owner нужен, чтобы не записать корзину одного пользователя под ключом другого.
-
-export const MAX_QTY = 99; // столько же принимает бэкенд
+export const MAX_QTY = 99;
 
 export const initialCartState = {owner: null, items: {}};
 
@@ -23,7 +19,7 @@ export function cartReducer(state, action) {
       const qty = Math.floor(action.qty);
       if (!(qty > 0)) {
         return {...state, items: omit(items, [action.id])};
-      } // 0 и меньше = удалить
+      }
       return {...state, items: {...items, [action.id]: Math.min(qty, MAX_QTY)}};
     }
     case 'remove':
@@ -44,15 +40,12 @@ function omit(items, ids) {
   );
 }
 
-// Общее число единиц товара (то, что показывает бейдж в шапке)
 export function cartCount(items) {
   return Object.values(items).reduce((sum, qty) => sum + qty, 0);
 }
 
-// ---- localStorage ----
 export const cartKey = (login) => `cart:${login}`;
 
-// Читаем осторожно: данные в localStorage мог испортить кто угодно
 export function readCart(login, storage = globalThis.localStorage) {
   try {
     const parsed = JSON.parse(storage.getItem(cartKey(login)));
@@ -77,6 +70,5 @@ export function writeCart(login, items, storage = globalThis.localStorage) {
       storage.setItem(cartKey(login), JSON.stringify(items));
     }
   } catch {
-    /* хранилище недоступно или переполнено, корзина останется только в памяти */
   }
 }

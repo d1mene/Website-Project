@@ -14,12 +14,10 @@ export function CartProvider({children}) {
   const {user} = useAuth();
   const [state, dispatch] = useReducer(cartReducer, initialCartState);
 
-  // Смена пользователя: загружаем его корзину из localStorage (у гостя корзины нет)
   useEffect(() => {
     dispatch({type: 'load', owner: user, items: user ? readCart(user) : {}});
   }, [user]);
 
-  // Сохраняем только если состояние уже принадлежит текущему пользователю
   useEffect(() => {
     if (user && state.owner === user) {
       writeCart(user, state.items);
