@@ -100,5 +100,32 @@
     "address": null,
     "payment": "cash",
     "packaging": false
+  },
+  {
+    "id": 71526,
+    "date": "2026-11-25",
+    "login": "admin",
+    "items": [
+      {
+        "goodId": 18,
+        "name": "Чехол-подвеска силиконовый с карабином, красный",
+        "qty": 4,
+        "price": 590
+      },
+      {
+        "goodId": 37,
+        "name": "Смартфон Samsung Galaxy A55 5G 256 ГБ розовый",
+        "qty": 3,
+        "price": 43999
+      }
+    ],
+    "itemsCount": 7,
+    "total": 134357,
+    "email": "n@gmail.com",
+    "phone": null,
+    "delivery": "pickup",
+    "address": null,
+    "payment": "card",
+    "packaging": true
   }
 ]
